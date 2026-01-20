@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Planner 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <div class="menu-btn" onclick="toggleNav()">☰</div>
+    <div id="navMenu" class="nav-links">
+        <div class="nav-item" onclick="showPage('home-page')">Home</div>
+        <div class="nav-item" onclick="showPage('calendar-page')">Previous Lists</div>
+        <div class="nav-item" onclick="toggleTheme()" id="theme-text">Dark Mode: Off</div>
+    </div>
+
+    <div id="home-page" class="page active-page">
+        <h1>To Do List</h1>
+        <div class="date-display" id="display-date">12 January 2026</div>
+        <div class="columns-container">
+            <div class="column">
+                <h3>To do</h3>
+                <div class="task-list-wrapper" id="todoContainer"></div>
+            </div>
+            <div class="column">
+                <h3>Completed</h3>
+                <div class="task-list-wrapper" id="doneContainer"></div>
+            </div>
+        </div>
+        <button class="main-action" onclick="toggleModal(true)">+ Add tasks</button>
+    </div>
+
+    <div id="calendar-page" class="page">
+        <h1>Previous Lists</h1>
+        <div class="calendar-grid" id="calendarGrid"></div>
+        <div id="historyMsg" style="margin-top:20px; font-weight:bold;"></div>
+    </div>
+
+    <div class="modal-overlay" id="addModal">
+        <div class="modal-box">
+            <h2>Enter task</h2>
+            <input type="text" id="taskInput">
+            <button class="main-action" onclick="addNewTask()">Add</button>
+            <p onclick="toggleModal(false)" style="cursor:pointer; text-decoration:underline; font-size:12px;">Cancel</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

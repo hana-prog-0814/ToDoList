@@ -1,0 +1,15 @@
+{
+  "name": "Daily Planner 2026",
+  "short_name": "Planner",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#fdfdfd",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1069/1069159.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
