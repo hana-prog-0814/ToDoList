@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily Planner 2026</title>
+    <title>Daily Planner 2026+</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
 </head>
@@ -12,13 +12,14 @@
     <div class="menu-btn" onclick="toggleNav()">☰</div>
     <div id="navMenu" class="nav-links">
         <div class="nav-item" onclick="showPage('home-page')">Home</div>
-        <div class="nav-item" onclick="showPage('calendar-page')">Previous Lists</div>
+        <div class="nav-item" onclick="showPage('calendar-page')">Archive & Backup</div>
         <div class="nav-item" onclick="toggleTheme()" id="theme-text">Dark Mode: Off</div>
     </div>
 
     <div id="home-page" class="page active-page">
         <h1>To Do List</h1>
-        <div class="date-display" id="display-date">12 January 2026</div>
+        <div class="date-display" id="display-date">Loading...</div>
+        
         <div class="columns-container">
             <div class="column">
                 <h3>To do</h3>
@@ -29,21 +30,52 @@
                 <div class="task-list-wrapper" id="doneContainer"></div>
             </div>
         </div>
+        
         <button class="main-action" onclick="toggleModal(true)">+ Add tasks</button>
     </div>
 
     <div id="calendar-page" class="page">
-        <h1>Previous Lists</h1>
+        <h1>Archive</h1>
+        
+        <div class="selectors-row">
+            <select id="yearSelector" class="month-dropdown" style="width: 100px;" onchange="renderCalendar()">
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+            </select>
+            <select id="monthSelector" class="month-dropdown" style="flex-grow: 1;" onchange="renderCalendar()">
+                <option value="0">January</option><option value="1">February</option>
+                <option value="2">March</option><option value="3">April</option>
+                <option value="4">May</option><option value="5">June</option>
+                <option value="6">July</option><option value="7">August</option>
+                <option value="8">September</option><option value="9">October</option>
+                <option value="10">November</option><option value="11">December</option>
+            </select>
+        </div>
+
         <div class="calendar-grid" id="calendarGrid"></div>
-        <div id="historyMsg" style="margin-top:20px; font-weight:bold;"></div>
+        <div id="historyDetail" class="history-box"></div>
+
+        <div class="storage-section">
+            <p>Phone Storage Used:</p>
+            <div class="meter-bg"><div id="meterFill" class="meter-fill"></div></div>
+            <p id="meterText" style="font-size: 10px; margin-top: 5px;"></p>
+        </div>
+
+        <div class="backup-section">
+            <h3>Data Safety</h3>
+            <button class="small-btn" onclick="exportData()">Copy Backup</button>
+            <button class="small-btn" onclick="importData()">Restore Backup</button>
+        </div>
     </div>
 
     <div class="modal-overlay" id="addModal">
         <div class="modal-box">
-            <h2>Enter task</h2>
-            <input type="text" id="taskInput">
+            <h2 style="margin:0">New Task</h2>
+            <input type="text" id="taskInput" placeholder="Enter task...">
             <button class="main-action" onclick="addNewTask()">Add</button>
-            <p onclick="toggleModal(false)" style="cursor:pointer; text-decoration:underline; font-size:12px;">Cancel</p>
+            <p onclick="toggleModal(false)" style="cursor:pointer; text-decoration:underline; font-size:12px; margin-top:15px;">Close</p>
         </div>
     </div>
 
